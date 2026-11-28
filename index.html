@@ -1,27 +1,176 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>أكلات مصرية</title>
-<link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>مطعم الأصيل | أكل مصري بيتي</title>
+  <meta name="description" content="مطعم الأصيل - أكل مصري بيتي: كشري، ملوخية، محشي، حواوشي وحلويات. منيو كامل وأسعار." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-<header>
-  <h1>🍽️ أكلات مصرية</h1>
-  <p>أشهر الأكلات المصرية وطريقة عملها بسهولة</p>
-</header>
-<main>
-  <input id="search" type="search" placeholder="ابحث عن أكلة...">
-  <div class="filters">
-    <button data-cat="all" class="active">الكل</button>
-    <button data-cat="رئيسي">أطباق رئيسية</button>
-    <button data-cat="شارع">أكل شارع</button>
-    <button data-cat="حلو">حلويات</button>
-  </div>
-  <section id="grid"></section>
-</main>
-<footer>صنع بحب ❤️ بواسطة بدر</footer>
-<script src="script.js"></script>
+
+  <!-- ============ الهيدر ============ -->
+  <header class="site-header" id="home">
+    <div class="container header-inner">
+      <a class="brand" href="#home">
+        <span class="brand-mark">🍲</span>
+        <span class="brand-text">
+          مطعم الأصيل
+          <small>أكل مصري بيتي</small>
+        </span>
+      </a>
+
+      <nav class="main-nav">
+        <a href="#home">الرئيسية</a>
+        <a href="#menu">المنيو</a>
+        <a href="#about">عننا</a>
+        <a href="#contact">تواصل</a>
+      </nav>
+
+      <button class="cart-btn" id="cartBtn" type="button" aria-label="افتح السلة">
+        🛒
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ============ الهيرو ============ -->
+  <section class="hero">
+    <div class="container hero-inner">
+      <div class="hero-text">
+        <p class="hero-kicker">من قلب طنطا 🧡</p>
+        <h1>أكل بيتي مصري<br />على أصوله</h1>
+        <p class="hero-sub">
+          كشري، ملوخية، محشي وحواوشي.. كله معمول في اليوم نفسه بمكونات طازة.
+          اختار من المنيو وشوف الأسعار.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#menu">شوف المنيو</a>
+          <a class="btn btn-ghost" href="#about">حكايتنا</a>
+        </div>
+        <ul class="hero-chips">
+          <li>⏱️ توصيل في 30–45 دقيقة</li>
+          <li>🌿 مكونات طازة يوميًا</li>
+          <li>👨‍🍳 طبخ بيتي</li>
+        </ul>
+      </div>
+
+      <div class="hero-card" aria-hidden="true">
+        <div class="hero-dish">🍛</div>
+        <div class="hero-dish-label">
+          <strong>طبق الكشري</strong>
+          <span>الأكثر طلبًا هذا الأسبوع</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ المنيو ============ -->
+  <section class="menu-section" id="menu">
+    <div class="container">
+      <div class="section-head">
+        <h2>المنيو</h2>
+        <p>كل الأطباق بالأسعار. دوس "أضف للسلة" تجرب شكل السلة.</p>
+      </div>
+
+      <div class="menu-tools">
+        <div class="search-wrap">
+          <span class="search-icon">🔍</span>
+          <input type="search" id="searchInput" placeholder="دوّر على أكلة… (مثال: كشري)" />
+        </div>
+        <div class="filters" id="filters">
+          <button class="filter-btn is-active" data-cat="all" type="button">الكل</button>
+          <button class="filter-btn" data-cat="main" type="button">أطباق رئيسية</button>
+          <button class="filter-btn" data-cat="street" type="button">أكل شارع</button>
+          <button class="filter-btn" data-cat="sweet" type="button">حلويات</button>
+          <button class="filter-btn" data-cat="drink" type="button">مشروبات</button>
+        </div>
+      </div>
+
+      <div class="menu-grid" id="menuGrid"><!-- الكروت بتتولد من script.js --></div>
+
+      <p class="empty-state" id="emptyState" hidden>مفيش أكلات بالاسم ده. جرّب كلمة تانية 🙂</p>
+    </div>
+  </section>
+
+  <!-- ============ عننا ============ -->
+  <section class="about-section" id="about">
+    <div class="container about-inner">
+      <div class="about-text">
+        <h2>عن مطعم الأصيل</h2>
+        <p>
+          بدأنا بمطبخ صغير في طنطا، بوصفات من ست البيت. كل يوم بنطبخ كمية محدودة،
+          وبنخلص بسرعة — لأن الأكل البيتي ما ينفعش يتخزن.
+        </p>
+        <p>
+          هدفنا إنك تلاقي طعم البيت، بس من غير ما تقف في المطبخ ساعتين.
+        </p>
+        <div class="about-stats">
+          <div class="stat"><strong>+40</strong><span>طبق كل أسبوع</span></div>
+          <div class="stat"><strong>4.8</strong><span>تقييم العملاء</span></div>
+          <div class="stat"><strong>2026</strong><span>سنة الافتتاح</span></div>
+        </div>
+      </div>
+      <div class="about-art" aria-hidden="true">
+        <span>🥘</span><span>🍚</span><span>🍆</span><span>🍰</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ الفوتر ============ -->
+  <footer class="site-footer" id="contact">
+    <div class="container footer-inner">
+      <div class="footer-col">
+        <h3>مطعم الأصيل</h3>
+        <p>أكل مصري بيتي، من طبخ البيت لبيتك.</p>
+      </div>
+      <div class="footer-col">
+        <h4>مواعيد العمل</h4>
+        <p>يوميًا: 10 صباحًا – 12 منتصف الليل</p>
+      </div>
+      <div class="footer-col">
+        <h4>العنوان</h4>
+        <p>طنطا – محافظة الغربية</p>
+      </div>
+      <div class="footer-col">
+        <h4>ملاحظة</h4>
+        <p>الموقع للعرض بس — الطلب أونلاين لسه مش متاح.</p>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© 2026 مطعم الأصيل</span>
+      <span>اتعمل بحب ❤️</span>
+    </div>
+  </footer>
+
+  <!-- ============ السلة ============ -->
+  <div class="cart-overlay" id="cartOverlay" hidden></div>
+
+  <aside class="cart-drawer" id="cartDrawer" aria-hidden="true">
+    <div class="cart-head">
+      <h3>سلة الطلب</h3>
+      <button class="cart-close" id="cartClose" type="button" aria-label="اقفل السلة">✕</button>
+    </div>
+
+    <div class="cart-body" id="cartItems">
+      <p class="cart-empty" id="cartEmpty">السلة فاضية. ضيف أكلات من المنيو 🍽️</p>
+    </div>
+
+    <div class="cart-foot">
+      <div class="cart-total">
+        <span>الإجمالي</span>
+        <strong id="cartTotal">٠ ج.م</strong>
+      </div>
+      <button class="btn btn-primary btn-block" id="checkoutBtn" type="button">إتمام الطلب</button>
+      <p class="cart-note">ده عرض للمنيو بس — مفيش دفع ولا طلب حقيقي.</p>
+    </div>
+  </aside>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
 </body>
 </html>
