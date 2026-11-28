@@ -1,0 +1,16 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Tahoma, Arial, sans-serif; background: #fff8ef; color: #3b2a1a; }
+header { background: #e8590c; color: #fff; text-align: center; padding: 32px 16px; }
+header h1 { margin: 0 0 8px; font-size: 2rem; }
+main { max-width: 960px; margin: 0 auto; padding: 16px; }
+#search { width: 100%; padding: 12px; font-size: 1rem; border: 2px solid #e8590c; border-radius: 10px; }
+.filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0; }
+.filters button { padding: 8px 14px; border: 0; border-radius: 20px; background: #ffe0c2; cursor: pointer; font-size: 1rem; }
+.filters button.active { background: #e8590c; color: #fff; }
+#grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+.card { background: #fff; border-radius: 14px; padding: 16px; box-shadow: 0 2px 8px #0002; }
+.card .emoji { font-size: 3rem; }
+.card h2 { margin: 6px 0; }
+.card details { margin-top: 8px; }
+.card summary { cursor: pointer; color: #e8590c; font-weight: bold; }
+footer { text-align: center; padding: 20px; color: #7a5c3e; }
